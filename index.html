@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LUMORA - Premium motion sensor LED lighting for your home.">
+<title>LUMORA | Light That Finds You</title>
+
+<style>
+:root {
+  --cream:#f7f3eb;
+  --sand:#e9dfd0;
+  --brown:#46372d;
+  --muted:#88796c;
+  --gold:#b89b70;
+  --white:#fffdf9;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.announcement {
+  background:var(--brown);
+  color:white;
+  text-align:center;
+  padding:11px;
+  font-size:11px;
+  letter-spacing:2px;
+}
+header {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid #e8dfd3;
+}
+.logo {
+  font-family:Georgia,serif;
+  font-size:29px;
+  letter-spacing:5px;
+}
+nav {display:flex;gap:30px;font-size:12px}
+.nav-right {display:flex;align-items:center;gap:15px}
+.cart-button {
+  border:1px solid var(--brown);
+  background:transparent;
+  padding:12px 17px;
+}
+.hero {
+  min-height:570px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:65px 7%;
+  align-items:center;
+  gap:50px;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin-bottom:22px;
+}
+h1 {
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:clamp(48px,6vw,77px);
+  line-height:1.08;
+  margin-bottom:24px;
+}
+.hero p {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+  max-width:420px;
+}
+.primary {
+  display:inline-block;
+  background:var(--brown);
+  color:white;
+  padding:17px 29px;
+  border:0;
+  margin-top:30px;
+  letter-spacing:1px;
+  font-size:11px;
+}
+.hero-image {
+  height:440px;
+  background:linear-gradient(145deg,#b8a38a,#695448);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.room {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent 49%,#4d392c 49%,#4d392c 51%,transparent 51%),linear-gradient(#c4ae95 0 68%,#735b48 68%);
+}
+.wardrobe {
+  position:absolute;
+  right:14%;
+  top:9%;
+  height:76%;
+  width:52%;
+  background:linear-gradient(90deg,#70523c,#a17c5d,#684a37);
+  box-shadow:inset 5px 0 10px #49372b;
+}
+.wardrobe:before {
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:3px;background:#49372b;
+}
+.wardrobe-light {
+  position:absolute;
+  top:13px;left:12%;right:12%;
+  height:5px;
+  background:#fff2c4;
+  box-shadow:0 0 25px 10px #ffe6a0;
+}
+.shelf {
+  position:absolute;top:48%;left:5%;right:5%;
+  height:5px;background:#d1ad80;
+}
+.shelf2 {
+  position:absolute;top:75%;left:5%;right:5%;
+  height:5px;background:#d1ad80;
+}
+.image-label {
+  position:absolute;bottom:20px;left:20px;
+  color:white;font-family:Georgia,serif;font-size:19px;
+}
+.benefits {
+  background:var(--white);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:35px 7%;
+  gap:20px;
+  text-align:center;
+}
+.benefits div {font-size:12px;letter-spacing:1px}
+.benefits span {
+  display:block;
+  font-family:Georgia,serif;
+  font-size:25px;
+  margin-bottom:10px;
+}
+.product {
+  padding:90px 7%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+.product-gallery {width:100%}
+.main-product-image {
+  background:var(--sand);
+  height:430px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.main-product-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.thumbnail-gallery {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:12px;
+}
+.thumbnail-gallery img {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  background:var(--sand);
+  cursor:pointer;
+  border:1px solid #d6c9b8;
+}
+.thumbnail-gallery img:hover {
+  border:2px solid var(--gold);
+}
+.product-info h2 {
+  font-family:Georgia,serif;
+  font-size:43px;
+  font-weight:400;
+  line-height:1.2;
+  margin:14px 0;
+}
+.rating {color:var(--gold);margin:15px 0}
+.rating span {
+  color:var(--muted);
+  font-size:11px;
+}
+.price {font-size:25px;margin:20px 0}
+.description {
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.9;
+}
+.product-options {
+  margin:22px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+}
+.silver-dot {
+  height:19px;width:19px;border-radius:50%;
+  background:linear-gradient(135deg,#eee,#999,#ddd);
+  border:1px solid #aaa;
+}
+.features {
+  margin:22px 0;
+  list-style:none;
+  font-size:13px;
+  line-height:2.5;
+}
+.features li:before {
+  content:"✓";
+  color:var(--gold);
+  margin-right:12px;
+}
+.buy-row {display:flex;gap:12px;align-items:center}
+.quantity {
+  display:flex;
+  border:1px solid #cdbfae;
+  align-items:center;
+}
+.quantity button {
+  border:0;background:none;padding:13px;
+}
+.quantity span {padding:0 9px}
+.add {
+  background:var(--brown);
+  color:white;
+  border:0;
+  padding:16px 12px;
+  flex:1;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.note {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:17px;
+  line-height:1.7;
+}
+.delivery-note {
+  background:#eee6da;
+  padding:16px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.8;
+}
+.story {
+  background:#4c3b30;
+  color:white;
+  padding:90px 10%;
+  text-align:center;
+}
+.story h2 {
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:42px;
+  margin-bottom:20px;
+}
+.story p {
+  max-width:620px;
+  margin:auto;
+  color:#e0d3c4;
+  font-size:14px;
+  line-height:2;
+}
+.faq {
+  padding:85px 10%;
+  max-width:900px;
+  margin:auto;
+}
+.faq h2 {
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:42px;
+  font-weight:400;
+  margin-bottom:40px;
+}
+details {
+  padding:22px 0;
+  border-bottom:1px solid #d9cdbd;
+  font-size:14px;
+}
+summary {cursor:pointer}
+details p {
+  padding-top:15px;
+  color:var(--muted);
+  line-height:1.8;
+}
+footer {
+  background:#382b23;
+  color:#e8dfd3;
+  padding:55px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+}
+footer .logo {font-size:24px}
+footer p {
+  font-size:12px;
+  color:#b9aa9a;
+  margin-top:12px;
+}
+footer a {font-size:12px}
+.cart-panel {
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:10;
+  display:none;
+  justify-content:flex-end;
+}
+.cart-panel.open {display:flex}
+.cart {
+  width:min(420px,100%);
+  background:var(--white);
+  height:100%;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+}
+.cart-head {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:30px;
+}
+.cart-head h2 {
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+.close {background:none;border:0;font-size:24px}
+.cart-content {
+  flex:1;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+.cart-total {
+  border-top:1px solid #ddd;
+  padding-top:20px;
+}
+.cart-total div {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+.checkout {
+  width:100%;
+  background:var(--brown);
+  color:white;
+  border:0;
+  padding:18px;
+}
+@media(max-width:700px) {
+  header {padding:0 5%;min-height:65px}
+  nav {display:none}
+  .hero {
+    grid-template-columns:1fr;
+    padding:55px 6%;
+    gap:35px;
+  }
+  .hero-image {height:330px}
+  .benefits {padding:25px 4%;gap:8px}
+  .benefits div {font-size:10px}
+  .benefits span {font-size:20px}
+  .product {
+    grid-template-columns:1fr;
+    padding:65px 6%;
+    gap:35px;
+  }
+  .main-product-image {height:300px}
+  .product-info h2 {font-size:36px}
+  .story {padding:65px 7%}
+  .story h2,.faq h2 {font-size:34px}
+  .faq {padding:65px 7%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  A LITTLE LIGHT MAKES A BIG DIFFERENCE
+</div>
+
+<header>
+  <a href="#" class="logo">LUMORA</a>
+  <nav>
+    <a href="#product">SHOP</a>
+    <a href="#story">OUR STORY</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button class="cart-button" onclick="openCart()">
+      BAG (<span id="count">0</span>)
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">THOUGHTFUL LIGHTING. EVERYDAY LIVING.</div>
+    <h1>Light that<br>finds you.</h1>
+    <p>
+      Discover a more effortless way to illuminate
+      your home. Beautifully simple lighting that
+      appears exactly when you need it.
+    </p>
+    <a href="#product" class="primary">
+      DISCOVER LUMORA →
+    </a>
+  </div>
+
+  <div class="hero-image">
+    <div class="room"></div>
+    <div class="wardrobe">
+      <div class="wardrobe-light"></div>
+      <div class="shelf"></div>
+      <div class="shelf2"></div>
+    </div>
+    <div class="image-label">A softer way to see.</div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div><span>✧</span>EFFORTLESS ILLUMINATION</div>
+  <div><span>⌁</span>DESIGNED FOR EVERYDAY</div>
+  <div><span>◯</span>SIMPLICITY IN EVERY DETAIL</div>
+</section>
+
+<section class="product" id="product">
+
+  <div class="product-gallery">
+    <div class="main-product-image">
+      <img id="mainImage"
+        src="images/product-main.jpg"
+        alt="LUMORA silver motion sensor LED light"
+        onerror="this.alt='Add your product photograph to images/product-main.jpg'">
+    </div>
+
+    <div class="thumbnail-gallery">
+      <img src="images/product-main.jpg"
+        onclick="selectImage(this)" alt="Main product">
+      <img src="images/product-wardrobe.jpg"
+        onclick="selectImage(this)" alt="Wardrobe installation">
+      <img src="images/product-kitchen.jpg"
+        onclick="selectImage(this)" alt="Kitchen installation">
+      <img src="images/product-colours.jpg"
+        onclick="selectImage(this)" alt="Lighting colours">
+    </div>
+  </div>
+
+  <div class="product-info">
+    <div class="eyebrow">THE LUMORA COLLECTION</div>
+
+    <h2>Motion Sensor LED Light</h2>
+
+    <div class="rating">
+      ★★★★★ <span>Thoughtful home illumination</span>
+    </div>
+
+    <div class="price">£24.99 GBP</div>
+
+    <p class="description">
+      Bring effortless illumination into your home.
+      The LUMORA 20cm magnetic LED light combines
+      convenient motion detection with three lighting
+      colours and adjustable brightness.
+    </p>
+
+    <div class="product-options">
+      <span>FINISH</span>
+      <strong>Silver</strong>
+      <span class="silver-dot"></span>
+    </div>
+
+    <ul class="features">
+      <li>20cm compact design</li>
+      <li>Automatic motion sensor</li>
+      <li>Three lighting colour settings</li>
+      <li>Adjustable brightness</li>
+      <li>USB rechargeable battery</li>
+      <li>Magnetic installation</li>
+    </ul>
+
+    <div class="buy-row">
+      <div class="quantity">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+
+      <button class="add" onclick="addToCart()">
+        ADD TO BAG — £24.99
+      </button>
+    </div>
+
+    <p class="note">
+      Please note: USB charging cable is not included.
+    </p>
+
+    <div class="delivery-note">
+      ✧ Suitable for wardrobes, cupboards, kitchen
+      shelves and other indoor spaces.
+    </div>
+  </div>
+
+</section>
+
+<section class="story" id="story">
+  <div class="eyebrow">THE LUMORA PHILOSOPHY</div>
+  <h2>It's the little things<br>that make a home.</h2>
+  <p>
+    We believe great home design isn't always about
+    grand gestures. Sometimes it's the little details
+    that make everyday life feel more considered.
+    LUMORA brings thoughtful illumination into the
+    spaces you use every day.
+  </p>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Good to know.</h2>
+
+  <details>
+    <summary>Where can I use my LUMORA light?</summary>
+    <p>
+      It's designed for spaces such as wardrobes,
+      cupboards, kitchen shelves and other suitable
+      indoor areas.
+    </p>
+  </details>
+
+  <details>
+    <summary>How does the motion sensor work?</summary>
+    <p>
+      The sensor detects movement and activates
+      the light. Detection range and operating
+      modes depend on the final product specification.
+    </p>
+  </details>
+
+  <details>
+    <summary>Does the product have different lighting colours?</summary>
+    <p>
+      Yes. The product offers three lighting colour
+      settings and adjustable brightness.
+    </p>
+  </details>
+
+  <details>
+    <summary>How is the light powered?</summary>
+    <p>
+      The light is USB rechargeable. Please note
+      that a USB charging cable is not included.
+    </p>
+  </details>
+
+  <details>
+    <summary>How is the light installed?</summary>
+    <p>
+      It has a magnetic installation design.
+      Check the supplied product instructions
+      for the exact mounting requirements.
+    </p>
+  </details>
+
+  <details>
+    <summary>How long does delivery take?</summary>
+    <p>
+      Delivery estimates will be displayed once
+      shipping arrangements are confirmed.
+    </p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <div class="logo">LUMORA</div>
+    <p>Light that finds you.</p>
+  </div>
+
+  <div>
+    <p>EXPLORE</p><br>
+    <a href="#product">Shop</a><br><br>
+    <a href="#story">Our story</a><br><br>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <div>
+    <p>© 2026 LUMORA. All rights reserved.</p>
+    <p>Thoughtful lighting for everyday living.</p>
+  </div>
+</footer>
+
+<div class="cart-panel" id="cartPanel"
+  onclick="if(event.target===this)closeCart()">
+
+  <div class="cart">
+    <div class="cart-head">
+      <h2>Your bag</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-content" id="cartContent">
+      Your bag is currently empty.
+    </div>
+
+    <div class="cart-total">
+      <div>
+        <span>Subtotal</span>
+        <strong id="subtotal">£0.00</strong>
+      </div>
+
+      <p class="note">Shipping calculated at checkout.</p>
+      <br>
+
+      <button class="checkout" onclick="checkout()">
+        CONTINUE TO CHECKOUT
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+let qty = 1;
+let cart = 0;
+const price = 24.99;
+
+function selectImage(element) {
+  document.getElementById('mainImage').src =
+    element.src;
+}
+
+function changeQty(n) {
+  qty = Math.max(1, Math.min(20, qty + n));
+  document.getElementById('qty').textContent = qty;
+}
+
+function addToCart() {
+  cart += qty;
+  document.getElementById('count').textContent = cart;
+  updateCart();
+  openCart();
+}
+
+function updateCart() {
+  const content = document.getElementById('cartContent');
+
+  content.innerHTML = cart
+    ? `<strong>LUMORA Motion Sensor LED Light</strong>
+       <br>Quantity: ${cart}
+       <br>£${price.toFixed(2)} each`
+    : 'Your bag is currently empty.';
+
+  document.getElementById('subtotal').textContent =
+    '£' + (cart * price).toFixed(2);
+}
+
+function openCart() {
+  document.getElementById('cartPanel')
+    .classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartPanel')
+    .classList.remove('open');
+}
+
+function checkout() {
+  if (!cart) {
+    alert('Your bag is empty.');
+    return;
+  }
+
+  alert(
+    'Checkout is not connected yet. ' +
+    'Connect a payment provider before accepting real orders.'
+  );
+}
+</script>
+
+</body>
+</html>
